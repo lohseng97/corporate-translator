@@ -94,7 +94,7 @@ export function HumourMeter({ rating, compact }: { rating: number; compact?: boo
 }
 
 export function Spinner({ className }: { className?: string }) {
-  return <Loader2 className={cn('size-5 animate-spin text-accent-500', className)} />;
+  return <Loader2 className={cn('size-5 animate-spin text-ink-500', className)} />;
 }
 
 export function Skeleton({ className }: { className?: string }) {
@@ -203,7 +203,7 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
     <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4" role="dialog" aria-modal aria-label={title}>
       <div className="absolute inset-0 bg-ink-900/40" onClick={onClose} />
       <div className={cn('relative max-h-[92vh] w-full animate-pop overflow-y-auto rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl', wide ? 'sm:max-w-2xl' : 'sm:max-w-md')}>
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink-100 bg-white/95 px-5 py-4 backdrop-blur">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink-100 bg-white px-5 py-4">
           <h2 className="text-lg font-semibold">{title}</h2>
           <button onClick={onClose} className="rounded-lg p-1 text-ink-400 hover:bg-ink-100 hover:text-ink-600" aria-label="Close">
             <X className="size-5" />

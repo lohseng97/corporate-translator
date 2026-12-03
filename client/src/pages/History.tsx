@@ -139,7 +139,7 @@ export function HistoryPage() {
                     <div className="flex items-start gap-3 p-4">
                       <button className="min-w-0 flex-1 text-left" onClick={() => setOpenId(open ? null : t.id)} aria-expanded={open}>
                         <div className="flex flex-wrap items-center gap-2 text-xs text-ink-400">
-                          <span className={cn('rounded-md px-1.5 py-0.5 font-medium', t.direction === 'corporate_to_human' ? 'bg-ink-100 text-ink-700' : 'bg-ink-900 text-white')}>
+                          <span className={cn('rounded-full px-2 py-0.5 font-semibold', t.direction === 'corporate_to_human' ? 'bg-ink-100 text-ink-700' : 'bg-ink-900 text-white')}>
                             {t.direction === 'corporate_to_human' ? (p?.label ?? 'Human') : `Corporate ${t.intensity}/10`}
                           </span>
                           <time dateTime={parseDate(t.created_at).toISOString()} title={parseDate(t.created_at).toLocaleString()}>

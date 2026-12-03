@@ -104,7 +104,7 @@ export function Layout() {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-dvh">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-ink-200 bg-white lg:block">
         <SidebarContent />
       </aside>

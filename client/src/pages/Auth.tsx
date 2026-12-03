@@ -21,7 +21,7 @@ function AuthShell({ children }: { children: ReactNode }) {
   }, []);
   const ex = EXAMPLES[i];
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="grid min-h-dvh lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-ink-900 p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="relative flex items-center gap-2.5">
           <img src="/favicon.svg" alt="" className="size-10 rounded-xl ring-2 ring-white/20" />
