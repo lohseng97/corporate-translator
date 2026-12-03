@@ -303,3 +303,29 @@ ${SAFETY}`,
     user: `Search query: ${tag(query)}\n\nCatalogue:\n${list}`,
   });
 }
+
+/* ------------------------------------------------------------------ */
+/* Jargon X-ray: find jargon the dictionary does not know yet          */
+/* ------------------------------------------------------------------ */
+
+export const xraySchema = z.object({
+  terms: z.array(z.object({ term: text(100), meaning: text(240) })).max(25),
+});
+export type XrayTerms = z.infer<typeof xraySchema>;
+
+export function findUnknownJargon(input: string, known: string[]): Promise<XrayTerms> {
+  return aiJSON({
+    task: 'xray',
+    temperature: 0.1,
+    schema: xraySchema,
+    system: `You are a corporate-jargon spotter. Read the text and list the corporate jargon, buzzwords and euphemisms in it.
+Rules:
+- "term" must be copied VERBATIM from the text (same spelling, same words, as short as the idiom allows, 1-6 words). Never paraphrase.
+- "meaning" is the plain-English meaning in one short sentence, in context.
+- Skip ordinary everyday words and anything already in the known list.
+- Return an empty array if there is no jargon.
+JSON shape: {"terms": [{"term": string, "meaning": string}]}
+${SAFETY}`,
+    user: `${tag(input)}\n\nAlready known (do not list): ${known.slice(0, 80).join(' | ') || '(none)'}`,
+  });
+}

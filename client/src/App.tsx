@@ -12,6 +12,7 @@ import { LeaderboardPage } from './pages/Leaderboard';
 import { LoginPage, RegisterPage } from './pages/Auth';
 import { ProfilePage } from './pages/Profile';
 import { TranslatorPage } from './pages/Translator';
+import { XrayPage } from './pages/Xray';
 
 function Protected({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -54,6 +55,7 @@ export default function App() {
       <Route element={<Protected><Layout /></Protected>}>
         <Route index element={<DashboardPage />} />
         <Route path="translate" element={<TranslatorPage />} />
+        <Route path="xray" element={<XrayPage />} />
         <Route path="dictionary" element={<DictionaryPage />} />
         <Route path="community" element={<CommunityPage />} />
         <Route path="history" element={<HistoryPage />} />

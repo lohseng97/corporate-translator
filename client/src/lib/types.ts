@@ -97,3 +97,24 @@ export interface SemanticResult {
   matches: { relevance: number; why: string; phrase: Phrase }[];
   suggestions: { phrase: string; plain_english: string }[];
 }
+
+export interface XraySpan {
+  start: number;
+  end: number;
+  source: 'dictionary' | 'ai';
+  term: string;
+  plain_english: string;
+  explanation: string | null;
+  category: string | null;
+  phrase_id: number | null;
+}
+
+export type XrayAi = { status: 'used' } | { status: 'skipped' } | { status: 'unavailable'; code: string; message: string; retryable: boolean };
+
+export interface XrayResult {
+  text: string;
+  spans: XraySpan[];
+  jargon_score: number;
+  word_count: number;
+  ai: XrayAi;
+}

@@ -1,4 +1,4 @@
-import { BookOpen, History, Languages, LayoutDashboard, LogOut, Menu, Trophy, UserRound, UsersRound, X } from 'lucide-react';
+import { BookOpen, History, Languages, LayoutDashboard, LogOut, Menu, ScanSearch, Trophy, UserRound, UsersRound, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -15,6 +15,7 @@ const BOTTOM = [
 const NAV = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/translate', label: 'Translator', icon: Languages },
+  { to: '/xray', label: 'Jargon X-ray', icon: ScanSearch },
   { to: '/dictionary', label: 'Corporate Dictionary', icon: BookOpen },
   { to: '/community', label: 'Community', icon: UsersRound },
   { to: '/history', label: 'Translation History', icon: History },

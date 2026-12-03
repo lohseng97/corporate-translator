@@ -14,6 +14,7 @@ import { historyRouter } from './routes/history.js';
 import { phrasesRouter } from './routes/phrases.js';
 import { statsRouter } from './routes/stats.js';
 import { translateRouter } from './routes/translate.js';
+import { xrayRouter } from './routes/xray.js';
 
 export function createApp() {
   const app = express();
@@ -38,6 +39,7 @@ export function createApp() {
   });
   app.use('/api/auth', authRouter);
   app.use('/api/translate', translateRouter);
+  app.use('/api/xray', xrayRouter);
   app.use('/api/history', historyRouter);
   app.use('/api/phrases', phrasesRouter);
   app.use('/api/daily', dailyRouter);
